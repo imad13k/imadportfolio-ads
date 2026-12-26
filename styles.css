@@ -110,5 +110,8 @@ footer{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;m
   .films.swipe figure{flex:0 0 86%;scroll-snap-align:center}.films.swipe .tall{flex-basis:62%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* two wide films: equal columns */
+@media(min-width:601px){.films:not(:has(.tall)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+figcaption a{color:var(--accent);text-underline-offset:4px}
 /* one film only: full width. The grid comes back when a second film is added. */
 .films:has(>figure:only-child){display:block;overflow:visible;margin-inline:0;padding-inline:0}

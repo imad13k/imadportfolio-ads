@@ -129,7 +129,8 @@
     if (move && !saving) preview.observe(s);
     s.querySelector('.play').onclick = () => {
       s.classList.add('on');
-      v.loop = false; v.controls = true; v.src = s.dataset.film;
+      v.loop = false; v.controls = true; if ('sound' in s.dataset) v.muted = false;
+      v.src = s.dataset.phone && matchMedia('(max-width:860px)').matches ? s.dataset.phone : s.dataset.film;
       v.play().catch(() => {}); v.focus();
       screens.forEach(o => { if (o !== s && o.classList.contains('on')) o.firstElementChild.pause(); });
     };

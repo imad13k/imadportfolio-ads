@@ -18,7 +18,7 @@
 <script>if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('move')</script>
 </head>
 <body>
-<a class="skip" href="#films">Skip to the film</a>
+<a class="skip" href="#films">Skip to the films</a>
 
 <header class="hero">
   <video id="heroFilm" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"><source src="assets/hero-phone.mp4" type="video/mp4" media="(max-width:600px)"><source src="assets/hero.mp4" type="video/mp4"></video>
@@ -30,7 +30,7 @@
   <div class="intro" id="top">
     <h1 aria-label="3D films that show how your product works"><span class="w" aria-hidden="true"><i style="animation-delay:0.15s">3D</i></span> <span class="w" aria-hidden="true"><i style="animation-delay:0.22s">films</i></span> <span class="w" aria-hidden="true"><i style="animation-delay:0.29s">that</i></span> <span class="w" aria-hidden="true"><i style="animation-delay:0.36s">show</i></span> <span class="w" aria-hidden="true"><i style="animation-delay:0.43s">how</i></span> <span class="w" aria-hidden="true"><i style="animation-delay:0.50s">your</i></span> <span class="w" aria-hidden="true"><i style="animation-delay:0.57s">product</i></span> <span class="w" aria-hidden="true"><i style="animation-delay:0.64s">works</i></span></h1>
     <p>For companies launching a machine, a robot or a device. I build it in 3D from your CAD files or photos, so you can show it before it ships.</p>
-    <p class="actions"><a class="btn" href="#contact">Get a quote</a><a class="btn line" href="#films">Watch the film</a></p>
+    <p class="actions"><a class="btn" href="#contact">Get a quote</a><a class="btn line" href="#films">Watch the films</a></p>
   </div>
 </header>
 
@@ -49,9 +49,11 @@
 </section>
 
 <section class="band" id="films" aria-labelledby="filmsT">
-  <h2 data-in id="filmsT">Recent film</h2>
-  <p data-in class="lead">A personal 3D film. It plays without sound here.</p>
+  <h2 data-in id="filmsT">Recent films</h2>
+  <p data-in class="lead">Two personal 3D films.</p>
   <div class="films swipe" tabindex="0" role="group" aria-label="Films">
+    <figure data-in class="wide"><div class="screen" data-sound data-film="assets/timber-saw.mp4" data-phone="assets/timber-saw-phone.mp4"><video muted loop playsinline preload="none" poster="assets/timber-saw.jpg" data-loop="assets/timber-saw-loop.mp4" aria-label="Timber saw, technical 3D film"></video><button type="button" class="play" aria-label="Play Timber saw, technical 3D film, with sound"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button></div>
+      <figcaption><b>Timber saw</b> A 60-second technical film of a concept machine, with exploded view and data. <a href="timber-saw/">See how it was made</a></figcaption></figure>
     <figure data-in class="wide"><div class="screen" data-film="assets/tlemcen.mp4"><video muted loop playsinline preload="none" poster="assets/tlemcen.jpg" data-loop="assets/tlemcen-loop.mp4" aria-label="Tlemcen, 3D title film"></video><button type="button" class="play" aria-label="Play Tlemcen, 3D title film"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button></div>
       <figcaption><b>Tlemcen</b> A 40-second flight over a 3D city, in one continuous camera move. Personal film.</figcaption></figure>
   </div>
