@@ -115,3 +115,5 @@ footer{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;m
 figcaption a{color:var(--accent);text-underline-offset:4px}
 /* one film only: full width. The grid comes back when a second film is added. */
 .films:has(>figure:only-child){display:block;overflow:visible;margin-inline:0;padding-inline:0}
+/* one film across the full width, the others under it */
+@media(min-width:601px){.films .full{grid-column:1/-1}.films:has(.full) .tall{grid-row:2/4}}
