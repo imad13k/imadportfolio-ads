@@ -117,3 +117,6 @@ figcaption a{color:var(--accent);text-underline-offset:4px}
 .films:has(>figure:only-child){display:block;overflow:visible;margin-inline:0;padding-inline:0}
 /* one film across the full width, the others under it */
 @media(min-width:601px){.films .full{grid-column:1/-1}.films:has(.full) .tall{grid-row:2/4}}
+
+/* two films side by side (.half), then a wide one next to the tall one */
+@media(min-width:601px){.films:has(.half){grid-template-columns:repeat(12,minmax(0,1fr))}.films .half{grid-column:span 6}.films:has(.half) .wide:not(.half,.full){grid-column:span 8}.films:has(.half) .tall{grid-column:span 4;grid-row:auto}}
