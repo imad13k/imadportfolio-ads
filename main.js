@@ -136,6 +136,7 @@
   const seek = t => { const go = () => { video.currentTime = t; }; if (video.readyState) go(); else video.addEventListener('loadedmetadata', go, { once: true }); video.play().catch(() => {}); };
   const put = i => {
     now = (i + list.length) % list.length;
+    shareReset();
     const b = list[now], f = b.closest('figure'), d = about[b.dataset.id];
     $('pTitle').textContent = f.querySelector('b').textContent;
     $('pText').textContent = d.about;
@@ -170,6 +171,21 @@
   player.addEventListener('cancel', e => { e.preventDefault(); shut(); });
   player.addEventListener('click', e => { if (e.target === player) shut(); });
   $('pClose').onclick = shut; $('pPrev').onclick = () => turn(-1); $('pNext').onclick = () => turn(1);
+  // Share: the phone's own share menu, or copy the link on a computer
+  let shareTimer;
+  const shareReset = () => { clearTimeout(shareTimer); $('pShareText').textContent = 'Share film'; $('pLink').hidden = true; };
+  $('pShare').onclick = async () => {
+    const url = location.origin + location.pathname + link(), title = $('pTitle').textContent;
+    shareReset();
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) {
+      try { await navigator.share({ title, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      $('pShareText').textContent = 'Link copied';
+      shareTimer = setTimeout(shareReset, 2500);
+    } catch (e) { const box = $('pLink'); box.value = url; box.hidden = false; box.focus(); box.select(); }
+  };
   $('pAsk').onclick = e => {
     e.preventDefault();
     const m = $('fMsg'), name = $('pTitle').textContent;

@@ -174,3 +174,5 @@ article li::marker{color:var(--soft)}
 form input,form select,form textarea{border-radius:10px;border-color:rgba(255,255,255,.2);background:#0c0302;color:#fff;color-scheme:dark}
 .dock{background:#000}
 @media(max-width:600px){.contact .two{padding-block:44px}.intro .btn{flex:1 1 40%;padding-inline:12px}}
+.share{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}.share .btn{min-width:146px}
+#pLink{flex:1 1 100%;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#1d1d20;color:#fff;font:inherit;font-size:16px}#pLink[hidden]{display:none}
