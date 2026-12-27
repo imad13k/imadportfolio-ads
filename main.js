@@ -8,63 +8,53 @@
   const hero = $('heroFilm'), top = document.querySelector('.hero');
   if (!move) { hero.removeAttribute('autoplay'); hero.pause(); }
 
-  // ---------- exploded robot (isometric SVG) ----------
-  const C = .866, S = .5;
-  const pt = (x, y, z) => [(x - y) * C, (x + y) * S - z];
-  const poly = (pts, fill) => `<polygon points="${pts.map(p => pt(...p).map(n => n.toFixed(1)).join()).join(' ')}" fill="${fill}"/>`;
-  // box: [top, left face, right face]
-  const box = (x, y, z, w, d, h, [t, l, r]) =>
-    poly([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], l) +
-    poly([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], r) +
-    poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], t);
-  const cyl = (x, y, z, r, h, [t, , s]) => {
-    const [cx, cy] = pt(x, y, z), a = r * 1.2247, b = r * .7071;
-    return `<path d="M${cx - a} ${cy - h}v${h}a${a} ${b} 0 0 0 ${2 * a} 0v${-h}z" fill="${s}"/><ellipse cx="${cx}" cy="${cy - h}" rx="${a}" ry="${b}" fill="${t}"/>`;
-  };
-  // drawing on the long side of the robot (plane y = constant)
-  const side = (y, svg) => { const [ox, oy] = pt(0, y, 0); return `<g transform="matrix(${C} ${S} 0 -1 ${ox} ${oy})">${svg}</g>`; };
-  const wheel = (x, z, r) => side(126, `<circle cx="${x}" cy="${z}" r="${r}" fill="#0b0f13"/>`) + side(138, `<circle cx="${x}" cy="${z}" r="${r}" fill="#1d252d"/><circle cx="${x}" cy="${z}" r="${r * .55}" fill="#a9b3bd"/><circle cx="${x}" cy="${z}" r="${r * .2}" fill="#1d252d"/>`);
-
-  const steel = ['#c9d2d8', '#8f9ca6', '#6d7a85'], dark = ['#3a4651', '#27313a', '#1a2129'],
-        gold = ['#f0c46a', '#cf9b3c', '#a87826'], board = ['#a9d3ca', '#5e9c90', '#467c72'], shell = ['#f6f8f9', '#d5dce0', '#aeb9c0'];
+  // ---------- machine that opens on scroll (54 frames of the 3D film, drawn on a canvas) ----------
+  const LAST = 53, canvas = $('machine'), g = canvas.getContext('2d');
+  // x, y: centre of the part in the picture (0 to 1), s: how close the camera goes
   const parts = [
-    { name: 'Drive unit', text: 'Two motors turn the main wheels. Small wheels keep the load stable.', z: 0,
-      svg: box(0, 0, 14, 210, 138, 10, dark) + cyl(80, 45, 24, 16, 16, steel) + cyl(130, 45, 24, 16, 16, steel) + wheel(26, 12, 13) + wheel(105, 18, 25) + wheel(184, 12, 13) },
-    { name: 'Battery', text: 'The heaviest part sits low, which helps the robot stay steady in turns.', z: 26,
-      svg: box(45, 28, 0, 120, 84, 24, gold) + box(62, 45, 24, 14, 14, 5, dark) + box(62, 78, 24, 14, 14, 5, dark) + box(100, 42, 24, 48, 54, 2, shell) },
-    { name: 'Controller', text: 'The computer reads the sensors and plans the route.', z: 54,
-      svg: box(30, 18, 0, 150, 100, 4, board) + box(80, 48, 4, 40, 40, 7, dark) + box(45, 32, 4, 20, 12, 6, steel) + box(140, 32, 4, 20, 12, 6, steel) + box(45, 92, 4, 60, 9, 8, dark) + box(140, 70, 4, 22, 34, 6, gold) },
-    { name: 'Body', text: 'The shell protects the electronics. A laser scanner looks out through the dark band.', z: 26,
-      svg: box(-4, -4, 0, 218, 146, 46, shell) +
-        poly([[-4, 142, 22], [214, 142, 22], [214, 142, 32], [-4, 142, 32]], '#1a2129') + poly([[214, -4, 22], [214, 142, 22], [214, 142, 32], [214, -4, 32]], '#11161c') +
-        '<g class="glow">' + poly([[-4, 142, 5], [214, 142, 5], [214, 142, 9], [-4, 142, 9]], '#5fc4b1') + poly([[214, -4, 5], [214, 142, 5], [214, 142, 9], [214, -4, 9]], '#46a593') + '</g>' +
-        cyl(105, 69, 46, 40, 0, dark) },
-    { name: 'Lifting deck', text: 'The deck rises under a shelf and carries it to the picking station.', z: 72,
-      svg: cyl(105, 69, 0, 32, 10, steel) + box(12, 10, 10, 186, 118, 8, dark) + box(24, 22, 18, 162, 12, 2, gold) + box(24, 104, 18, 162, 12, 2, gold) }
+    { name: 'Clamp', text: 'Steel arms lock the mould shut before the plastic comes in.', x: .285, y: .47, s: 1.7 },
+    { name: 'Mould', text: 'Two halves meet here. The space between them is the cup.', x: .42, y: .47, s: 1.9 },
+    { name: 'Heated barrel', text: 'Heater bands melt the grains while a screw moves them forward.', x: .585, y: .46, s: 1.9 },
+    { name: 'Hopper', text: 'The plastic grains wait here and fall onto the screw.', x: .703, y: .35, s: 1.9 },
+    { name: 'Drive', text: 'It turns the screw, then pushes the melt into the mould.', x: .8, y: .41, s: 1.8 }
   ];
-  const svg = $('robot'), bar = $('parts'), text = $('partText'), inside = $('inside');
-  svg.innerHTML = '<ellipse id="shade" cx="230" cy="545" rx="190" ry="72" fill="#1f423c" opacity=".55"/>' + parts.map(p => `<g class="part">${p.svg}</g>`).join('');
-  const groups = [...svg.querySelectorAll('.part')], shade = $('shade'), lift = [0, 58, 122, 240, 296];
-  let chosen = null, open = 0, goal = 0, ticking = false;
+  const bar = $('parts'), text = $('partText'), inside = $('inside'), frames = [];
+  let full = null, chosen = null, asked = false, ticking = false;
+  const cam = { f: 0, x: .5, y: .5, s: 1 }, to = { f: 0, x: .5, y: .5, s: 1 };
 
-  // open: 0 = assembled, 1 = pulled apart
-  const place = t => {
-    const base = 372 + 103 * t;
-    groups.forEach((g, i) => g.setAttribute('transform', `translate(229 ${(base - parts[i].z - lift[i] * t).toFixed(1)})`));
-    shade.setAttribute('cy', base + 92);
+  const load = () => {
+    if (asked) return; asked = true;
+    const get = (src, done) => { const i = new Image(); i.onload = done; i.src = src; return i; };
+    full = get('assets/open/full.webp', () => paint());
+    // every fourth frame first, so the machine can already move on a slow connection
+    const order = [...Array(LAST + 1).keys()].sort((a, b) => (a % 4 > 0) - (b % 4 > 0) || a - b);
+    const from = pinned ? order : [LAST];
+    from.forEach(n => { frames[n] = get(`assets/open/${String(n).padStart(2, '0')}.webp`, () => { if (Math.abs(n - cam.f) < 4) paint(); }); });
+  };
+  const ready = i => i && i.complete && i.naturalWidth;
+  const nearest = n => { for (let d = 0; d <= LAST; d++) { if (ready(frames[n - d])) return frames[n - d]; if (ready(frames[n + d])) return frames[n + d]; } return null; };
+  const paint = () => {
+    const n = Math.round(cam.f), img = n === LAST && ready(full) ? full : nearest(n);
+    if (!img) return;
+    const w = canvas.width, h = canvas.height, k = Math.max(w / 16, h / 9) * cam.s, iw = 16 * k, ih = 9 * k;
+    const x = clamp(w / 2 - cam.x * iw, w - iw, 0), y = clamp(h * .46 - cam.y * ih, h - ih, 0);
+    g.drawImage(img, x, y, iw, ih);
+  };
+  const size = () => {
+    const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(canvas.clientWidth * d), h = Math.round(canvas.clientHeight * d);
+    if (w !== canvas.width || h !== canvas.height) { canvas.width = w; canvas.height = h; paint(); }
   };
   const step = () => {
-    open += (goal - open) * .16;
-    if (Math.abs(goal - open) < .002) open = goal;
-    place(open);
-    if (open !== goal) requestAnimationFrame(step); else ticking = false;
+    let busy = false;
+    for (const k in to) { const d = to[k] - cam[k]; if (Math.abs(d) > (k === 'f' ? .3 : .001)) { cam[k] += d * (k === 'f' ? .28 : .09); busy = true; } else cam[k] = to[k]; }
+    paint();
+    if (busy) requestAnimationFrame(step); else ticking = false;
   };
-  const pullTo = t => { goal = t; if (!ticking) { ticking = true; requestAnimationFrame(step); } };
+  const go = t => { Object.assign(to, t); if (!move) { Object.assign(cam, to); paint(); } else if (!ticking) { ticking = true; requestAnimationFrame(step); } };
   const choose = (i, idle) => {
     if (i < 0) text.textContent = idle;
     if (chosen === i) return;
     chosen = i;
-    groups.forEach((g, k) => g.style.opacity = i < 0 || k === i ? 1 : .2);
     [...bar.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
     if (i < 0) return;
     text.textContent = parts[i].text;
@@ -72,43 +62,50 @@
     bar.scrollTo({ left: b.offsetLeft - bar.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: move ? 'smooth' : 'auto' });
   };
   bar.innerHTML = parts.map(p => `<button type="button" aria-pressed="false">${p.name}</button>`).join('');
+  // narrow screens already see the machine close up
+  const near = i => { const { x, y, s } = parts[i]; return { f: LAST, x, y, s: canvas.width < canvas.height ? 1.05 : s }; };
+  const wide = f => ({ f, x: canvas.width < canvas.height ? .36 : .5, y: .5, s: 1 });
 
-  // Scroll story: open the robot (0-25%), show each part (25-90%), close it again.
-  // Short screens and visitors who ask for less motion get the open robot with plain buttons.
-  const FROM = .25, TO = .9, tall = matchMedia('(min-height: 560px)');
+  // Scroll story: open the machine (0-25%), show each part (25-92%), step back at the end.
+  // Short screens and visitors who ask for less motion get the open machine with plain buttons.
+  const FROM = .25, TO = .92, high = matchMedia('(min-height: 560px)');
   let pinned = false;
   const setPin = () => {
-    pinned = move && tall.matches;
+    pinned = move && high.matches;
     document.documentElement.classList.toggle('pinned', pinned);
-    if (!pinned) { goal = open = .95; place(open); choose(-1, 'Choose a part to see what it does.'); }
+    size();
+    if (!pinned) { choose(-1, 'Choose a part to see what it does.'); go(wide(LAST)); }
   };
   const story = () => {
+    const r = inside.getBoundingClientRect();
+    if (r.top < innerHeight * 2.5 && r.bottom > 0) load();
     if (!pinned) return;
-    const r = inside.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight), 0, 1);
-    if (p < FROM) { pullTo(clamp(p / FROM * 1.15, 0, 1)); choose(-1, 'Keep scrolling to take this robot apart.'); }
-    else if (p < TO) { pullTo(1); choose(Math.min(4, Math.floor((p - FROM) / (TO - FROM) * 5))); }
-    else { pullTo(1 - (p - TO) / (1 - TO)); choose(-1, 'Closed again, and the viewer knows how it works.'); }
+    const p = clamp(-r.top / (r.height - innerHeight), 0, 1);
+    if (p < FROM) { choose(-1, p < FROM * .8 ? 'Keep scrolling to open the machine.' : 'Open. Now look at each part.'); go(wide(clamp(p / FROM * 1.2, 0, 1) * LAST)); }
+    else if (p < TO) { const i = Math.min(4, Math.floor((p - FROM) / (TO - FROM) * 5)); choose(i); go(near(i)); }
+    else { choose(-1, 'Your product can be explained like this.'); go(wide(LAST)); }
   };
   [...bar.children].forEach((b, i) => b.onclick = () => {
-    if (!pinned) return choose(i);
+    if (!pinned) { choose(i); return go(near(i)); }
     const y = scrollY + inside.getBoundingClientRect().top, len = inside.offsetHeight - innerHeight;
     scrollTo({ top: y + len * (FROM + (i + .5) / 5 * (TO - FROM)), behavior: 'smooth' });
   });
 
-  // ---------- scroll: robot story, hero drift, phone bar ----------
+  // ---------- scroll: machine story, menu, phone bar ----------
+  const menu = document.querySelector('nav');
   const dock = $('dock'), contact = $('contact');
   let queued = false;
   const onScroll = () => {
     queued = false;
     story();
-    if (move && scrollY < innerHeight * 1.2) hero.style.transform = `translate3d(0,${(scrollY * .22).toFixed(1)}px,0) scale(${(1 + scrollY / innerHeight * .06).toFixed(4)})`;
+    menu.classList.toggle('solid', scrollY > innerHeight * .5);
     dock.classList.toggle('up', top.getBoundingClientRect().bottom < innerHeight * .45 && contact.getBoundingClientRect().top > innerHeight * .75);
   };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } };
   addEventListener('scroll', ask, { passive: true });
-  addEventListener('resize', ask);
-  tall.addEventListener('change', () => { setPin(); ask(); });
-  setPin(); place(open); onScroll();
+  addEventListener('resize', () => { size(); ask(); });
+  high.addEventListener('change', () => { setPin(); ask(); });
+  setPin(); onScroll();
 
   // ---------- things that appear on scroll ----------
   if (move) {
@@ -116,25 +113,79 @@
     document.querySelectorAll('[data-in], .steps').forEach(el => seen.observe(el));
   }
 
-  // ---------- films: silent preview while visible, full film on tap ----------
-  const screens = [...document.querySelectorAll('.screen')];
+  // ---------- films: silent preview while visible ----------
   const saving = navigator.connection && navigator.connection.saveData;
-  const preview = new IntersectionObserver(es => es.forEach(({ target: s, isIntersecting: on }) => {
-    const v = s.firstElementChild;
-    if (s.classList.contains('on')) { if (!on && !document.fullscreenElement) v.pause(); return; }
-    if (on) { if (!v.src) v.src = v.dataset.loop; v.play().catch(() => {}); } else v.pause();
-  }), { threshold: .6 });
-  screens.forEach(s => {
-    const v = s.firstElementChild;
-    if (move && !saving) preview.observe(s);
-    s.querySelector('.play').onclick = () => {
-      s.classList.add('on');
-      v.loop = false; v.controls = true; if ('sound' in s.dataset) v.muted = false;
-      v.src = s.dataset.phone && matchMedia('(max-width:860px)').matches ? s.dataset.phone : s.dataset.film;
-      v.play().catch(() => {}); v.focus();
-      screens.forEach(o => { if (o !== s && o.classList.contains('on')) o.firstElementChild.pause(); });
-    };
+  if (move && !saving) {
+    const preview = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => {
+      if (on && !player.open) { if (!v.src) v.src = v.dataset.loop; v.play().catch(() => {}); } else v.pause();
+    }), { threshold: .5 });
+    document.querySelectorAll('.screen video').forEach(v => preview.observe(v));
+  }
+
+  // ---------- film viewer. Each film has its own link: /#watch-timber-saw ----------
+  const player = $('player'), video = $('pVideo'), list = [...document.querySelectorAll('.play')];
+  let now = -1, pushed = false;
+  // what the viewer says about each film: moments are [name, second]
+  const about = {
+    "carbosoil": { "about": "Two blocks of desert sand get the same rain, one plain and one mixed with Carbosoil. The film goes underground to show where the water stays, while the data sheet builds itself on screen.", "note": "Unofficial concept, not made for or approved by the company.", "moments": [ [ "Two soils", 0 ], [ "The material", 6 ], [ "Same rain", 10.5 ], [ "Where water goes", 16 ], [ "Water held", 20 ], [ "Results", 27 ] ], "facts": [ [ "Type", "Technical film with animated data" ], [ "Length", "30 seconds" ], [ "Format", "Full HD, 16:9" ], [ "Sound", "Music and rain" ], [ "Made with", "Blender, Python, Claude (AI assistant)" ] ], "more": "The water effect is exaggerated to show the idea. The figures come from terraxy.com." },
+    "injection-moulding": { "about": "A cutaway follows red plastic grains through a concept machine: they melt, fill a mould, cool and come out as cups. Each step has a name and one sentence.", "moments": [ [ "The machine", 5 ], [ "Parts", 11.5 ], [ "Melt", 15.3 ], [ "Collect", 23.8 ], [ "Lock", 29.3 ], [ "Fill", 34.8 ], [ "Cool", 42.3 ], [ "Release", 47.3 ] ], "facts": [ [ "Type", "Machine explainer" ], [ "Length", "1 minute 3 seconds" ], [ "Format", "Full HD, 16:9" ], [ "Sound", "English voice-over, music, machine sounds" ], [ "Made with", "Bob (3D modeller and renderer), Claude (AI assistant)" ] ], "more": "Concept machine. Some parts are simplified." },
+    "timber-saw": { "about": "A cross-cut line scans a board, finds the knot, cuts it out and sorts the good wood. The film also gives a buyer the sizes, the saw unit and a data sheet.", "moments": [ [ "Drawing", 8 ], [ "Scanner", 15 ], [ "Saw unit", 21 ], [ "The cut", 27 ], [ "Sorting", 32.5 ], [ "Exploded view", 39 ], [ "Data", 47.5 ] ], "facts": [ [ "Type", "Technical product film" ], [ "Length", "60 seconds" ], [ "Format", "Full HD, 16:9" ], [ "Sound", "Music and machine sounds" ], [ "Made with", "Blender, Claude (AI assistant), ElevenLabs Music, FFmpeg" ] ], "more": "Concept machine. ", "link": [ "timber-saw/", "See how it was made" ] },
+    "tlemcen": { "about": "The history of an Algerian city in one camera move: from the Lalla Setti cliffs and the Roman outpost of Pomaria to the great siege that ended in 1307. The city builds itself as the camera passes.", "moments": [ [ "Lalla Setti", 5 ], [ "Pomaria", 7.5 ], [ "Tagrart, 1082", 12.5 ], [ "Capital, 1236", 15 ], [ "The siege", 22.5 ], [ "The city endures", 30 ], [ "Title", 36 ] ], "facts": [ [ "Type", "3D title film" ], [ "Length", "40 seconds" ], [ "Format", "HD, 16:9" ], [ "Sound", "No sound here" ], [ "Text", "English and Arabic" ], [ "Made with", "Blender, After Effects" ] ] },
+    "lexquise": { "about": "A slow film for a blackcurrant soda. The bottle floats in window light, the camera moves close to the label and the drops, then the fruit joins it.", "note": "Unofficial concept, not made for or approved by the brand.", "moments": [ [ "The bottle", 0 ], [ "The label", 4.6 ], [ "On the stand", 7.5 ], [ "The drops", 11.7 ], [ "The fruit", 14.6 ], [ "Logo", 19 ] ], "facts": [ [ "Type", "Vertical product film" ], [ "Length", "22 seconds" ], [ "Format", "Full HD, 9:16" ], [ "Sound", "Original music" ], [ "Made with", "Blender, Claude (AI assistant), music from Magnific" ] ] } };
+  const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const seek = t => { const go = () => { video.currentTime = t; }; if (video.readyState) go(); else video.addEventListener('loadedmetadata', go, { once: true }); video.play().catch(() => {}); };
+  const put = i => {
+    now = (i + list.length) % list.length;
+    const b = list[now], f = b.closest('figure'), d = about[b.dataset.id];
+    $('pTitle').textContent = f.querySelector('b').textContent;
+    $('pText').textContent = d.about;
+    $('pNote').textContent = d.note || '';
+    $('pMore').textContent = d.more || '';
+    if (d.link) { const a = document.createElement('a'); [a.href, a.textContent] = d.link; $('pMore').append(a); }
+    $('pMoments').replaceChildren(...d.moments.map(([name, t]) => { const m = document.createElement('button'); m.type = 'button'; m.innerHTML = `<span>${clock(t)}</span>${name}`; m.onclick = () => seek(t); return m; }));
+    $('pFacts').innerHTML = d.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+    player.classList.toggle('vertical', f.classList.contains('tall'));
+    document.querySelector('.about').scrollTop = document.querySelector('.room').scrollTop = 0;
+    video.poster = f.querySelector('video').poster;
+    video.src = matchMedia('(max-width:860px)').matches ? b.dataset.phone : b.dataset.film;
+    video.play().catch(() => {});
+  };
+  const show = i => {
+    document.querySelectorAll('.screen video').forEach(v => v.pause());
+    hero.pause();
+    if (!player.open) { player.showModal(); document.documentElement.style.overflow = 'hidden'; }
+    put(i);
+  };
+  const link = () => '#watch-' + list[now].dataset.id;
+  const open = i => { show(i); history.pushState(null, '', link()); pushed = true; };
+  const turn = d => { put(now + d); history.replaceState(null, '', link()); };
+  // the browser's Back button also closes the film
+  const shut = () => { if (pushed) history.back(); else { history.replaceState(null, '', location.pathname); player.close(); } };
+  player.addEventListener('close', () => {
+    video.pause(); video.removeAttribute('src'); video.load();
+    document.documentElement.style.overflow = ''; pushed = false;
+    if (move) hero.play().catch(() => {});
+    document.querySelectorAll('.screen video').forEach(v => { const r = v.getBoundingClientRect(); if (v.src && r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {}); });
   });
+  player.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+  player.addEventListener('click', e => { if (e.target === player) shut(); });
+  $('pClose').onclick = shut; $('pPrev').onclick = () => turn(-1); $('pNext').onclick = () => turn(1);
+  $('pAsk').onclick = e => {
+    e.preventDefault();
+    const m = $('fMsg'), name = $('pTitle').textContent;
+    if (!m.value.trim()) m.value = `I would like a film like "${name}" for: `;
+    history.replaceState(null, '', location.pathname); player.close();
+    contact.scrollIntoView({ behavior: move ? 'smooth' : 'auto' }); $('fName').focus({ preventScroll: true });
+  };
+  const fromLink = () => {
+    const i = list.findIndex(b => location.hash === '#watch-' + b.dataset.id);
+    if (i >= 0) { if (i !== now || !player.open) show(i); } else if (player.open) player.close();
+  };
+  addEventListener('popstate', fromLink);
+  list.forEach((b, i) => b.onclick = () => open(i));
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => open(list.findIndex(p => p.dataset.id === b.dataset.open)));
+  canvas.onclick = () => open(list.findIndex(p => p.dataset.id === 'injection-moulding'));
+  fromLink();
 
   // On phones the package row opens on the recommended one
   const row = $('packRow'), pick = row.querySelector('.pick');

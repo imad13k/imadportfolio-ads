@@ -8,60 +8,71 @@
 <link rel="canonical" href="https://films.imadportfolio.dev/">
 <meta property="og:title" content="3D product films by Imad Eddine Khaldi">
 <meta property="og:description" content="Show how your product works before it ships. Films from $2,500.">
-<meta property="og:image" content="https://films.imadportfolio.dev/assets/hero.jpg">
+<meta property="og:image" content="https://films.imadportfolio.dev/assets/share.jpg">
 <meta property="og:url" content="https://films.imadportfolio.dev/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#11161c">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="styles.css">
 <script>if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('move')</script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#films">Skip to the films</a>
 
+<nav aria-label="Main">
+  <a class="name" href="#top">Imad Eddine Khaldi</a>
+  <span class="links"><a href="#films">Films</a><a href="#inside">Inside view</a><a href="#packages">Packages</a><a href="#process">Process</a></span>
+  <a class="btn small" href="#contact">Get a quote</a>
+</nav>
 <header class="hero">
   <video id="heroFilm" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"><source src="assets/hero-phone.mp4" type="video/mp4" media="(max-width:600px)"><source src="assets/hero.mp4" type="video/mp4"></video>
-  <nav aria-label="Main">
-    <a class="name" href="#top">Imad Eddine Khaldi</a>
-    <span class="links"><a href="#films">Films</a><a href="#packages">Packages</a><a href="#process">Process</a></span>
-    <a class="btn small" href="#contact">Get a quote</a>
-  </nav>
+  <button type="button" class="heroOpen" data-open="tlemcen" aria-label="Watch the full Tlemcen film, 40 seconds, no sound"><span><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="currentColor"/></svg>Tlemcen, full film</span></button>
   <div class="intro" id="top">
     <h1 aria-label="3D films that show how your product works"><span class="w" aria-hidden="true"><i style="animation-delay:0.15s">3D</i></span> <span class="w" aria-hidden="true"><i style="animation-delay:0.22s">films</i></span> <span class="w" aria-hidden="true"><i style="animation-delay:0.29s">that</i></span> <span class="w" aria-hidden="true"><i style="animation-delay:0.36s">show</i></span> <span class="w" aria-hidden="true"><i style="animation-delay:0.43s">how</i></span> <span class="w" aria-hidden="true"><i style="animation-delay:0.50s">your</i></span> <span class="w" aria-hidden="true"><i style="animation-delay:0.57s">product</i></span> <span class="w" aria-hidden="true"><i style="animation-delay:0.64s">works</i></span></h1>
     <p>For companies launching a machine, a robot or a device. I build it in 3D from your CAD files or photos, so you can show it before it ships.</p>
-    <p class="actions"><a class="btn" href="#contact">Get a quote</a><a class="btn line" href="#films">Watch the films</a></p>
+    <p class="actions"><a class="btn" href="#contact">Get a quote</a><a class="btn line" href="#films"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="currentColor"/></svg>Watch films</a></p>
   </div>
 </header>
 
 <main>
-<section class="inside" id="inside" aria-labelledby="insideT">
-  <div class="pin">
-    <div class="stage"><svg id="robot" viewBox="20 60 420 560" role="img" aria-label="Warehouse robot that separates into five parts"></svg></div>
-    <div class="tell">
-      <h2 id="insideT">Show what a camera can't reach</h2>
-      <p class="why">An exploded view opens the product and explains each part in seconds.</p>
-      <div class="parts" id="parts" role="group" aria-label="Robot parts"></div>
-      <p class="note" id="partText"></p>
-      <p class="fine">Simple drawing of an invented robot. Your film uses a detailed 3D model of your real product.</p>
-    </div>
+<section class="band" id="films" aria-labelledby="filmsT">
+  <h2 data-in id="filmsT">Films</h2>
+  <p data-in class="lead">Five personal 3D films. None was ordered by a client. Select one to watch it in full, with the details of the project.</p>
+  <div class="films">
+    <figure data-in class="full" id="film-carbosoil">
+      <div class="screen"><video muted loop playsinline preload="none" poster="assets/terraxy.jpg" data-loop="assets/terraxy-loop.mp4" aria-hidden="true" tabindex="-1"></video><button type="button" class="play" data-id="carbosoil" data-film="assets/terraxy.mp4" data-phone="assets/terraxy-phone.mp4" aria-label="Watch Carbosoil by Terraxy, a 3D technical film, 0:30, with sound"></button></div>
+      <figcaption><b>Carbosoil by Terraxy</b><span class="len">0:30</span><p>What happens underground, with an animated data sheet. <span class="rule">Unofficial concept, not made for or approved by the company.</span></p></figcaption>
+    </figure>
+    <figure data-in class="half" id="film-injection-moulding">
+      <div class="screen"><video muted loop playsinline preload="none" poster="assets/injection.jpg" data-loop="assets/injection-loop.mp4" aria-hidden="true" tabindex="-1"></video><button type="button" class="play" data-id="injection-moulding" data-film="assets/injection.mp4" data-phone="assets/injection-phone.mp4" aria-label="Watch Injection moulding machine, a 3D explainer film, 1:03, with sound"></button></div>
+      <figcaption><b>Injection moulding machine</b><span class="len">1:03</span><p>How plastic grains become a cup, seen from inside a concept machine. With voice-over.</p></figcaption>
+    </figure>
+    <figure data-in class="half" id="film-timber-saw">
+      <div class="screen"><video muted loop playsinline preload="none" poster="assets/timber-saw.jpg" data-loop="assets/timber-saw-loop.mp4" aria-hidden="true" tabindex="-1"></video><button type="button" class="play" data-id="timber-saw" data-film="assets/timber-saw.mp4" data-phone="assets/timber-saw-phone.mp4" aria-label="Watch Timber saw, a technical 3D film, 1:00, with sound"></button></div>
+      <figcaption><b>Timber saw</b><span class="len">1:00</span><p>A concept machine finds a knot and cuts it out, with exploded view and data. <a href="timber-saw/">See how it was made</a></p></figcaption>
+    </figure>
+    <figure data-in class="wide" id="film-tlemcen">
+      <div class="screen"><video muted loop playsinline preload="none" poster="assets/tlemcen.jpg" data-loop="assets/tlemcen-loop.mp4" aria-hidden="true" tabindex="-1"></video><button type="button" class="play" data-id="tlemcen" data-film="assets/tlemcen.mp4" data-phone="assets/tlemcen.mp4" aria-label="Watch Tlemcen, a 3D title film, 0:40, no sound"></button></div>
+      <figcaption><b>Tlemcen</b><span class="len">0:40, no sound</span><p>A flight over a 3D city, in one continuous camera move.</p></figcaption>
+    </figure>
+    <figure data-in class="tall" id="film-lexquise">
+      <div class="screen"><video muted loop playsinline preload="none" poster="assets/exquise-slow.jpg" data-loop="assets/exquise-slow-loop.mp4" aria-hidden="true" tabindex="-1"></video><button type="button" class="play" data-id="lexquise" data-film="assets/exquise-slow-music.mp4" data-phone="assets/exquise-slow-phone-music.mp4" aria-label="Watch L'Exquise cassis soda, a 3D product film, 0:22, with sound"></button></div>
+      <figcaption><b>L'Exquise cassis soda</b><span class="len">0:22</span><p>A vertical film in warm window light. <span class="rule">Unofficial concept, not made for or approved by the brand.</span></p></figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="band" id="films" aria-labelledby="filmsT">
-  <h2 data-in id="filmsT">Recent films</h2>
-  <p data-in class="lead">Five personal 3D films. None was ordered by a client. Select one to watch it in full.</p>
-  <div class="films swipe" tabindex="0" role="group" aria-label="Films">
-    <figure data-in class="wide full"><div class="screen" data-sound data-film="assets/terraxy.mp4" data-phone="assets/terraxy-phone.mp4"><video muted loop playsinline preload="none" poster="assets/terraxy.jpg" data-loop="assets/terraxy-loop.mp4" aria-label="Carbosoil, 3D technical film"></video><button type="button" class="play" aria-label="Play Carbosoil, 3D technical film, with sound"></button></div>
-      <figcaption><b>Carbosoil by Terraxy</b> A 30-second technical film: what happens underground, with an animated data sheet. The water effect is exaggerated to show the idea; the figures come from terraxy.com. Unofficial concept, not made for or approved by the company.</figcaption></figure>
-    <figure data-in class="wide half"><div class="screen" data-sound data-film="assets/injection.mp4" data-phone="assets/injection-phone.mp4"><video muted loop playsinline preload="none" poster="assets/injection.jpg" data-loop="assets/injection-loop.mp4" aria-label="Injection moulding machine, 3D explainer film"></video><button type="button" class="play" aria-label="Play Injection moulding machine, 3D explainer film, with sound"></button></div>
-      <figcaption><b>Injection moulding machine</b> A 63-second explainer with voice-over: how plastic grains become a cup, seen from inside a concept machine.</figcaption></figure>
-    <figure data-in class="wide half"><div class="screen" data-sound data-film="assets/timber-saw.mp4" data-phone="assets/timber-saw-phone.mp4"><video muted loop playsinline preload="none" poster="assets/timber-saw.jpg" data-loop="assets/timber-saw-loop.mp4" aria-label="Timber saw, technical 3D film"></video><button type="button" class="play" aria-label="Play Timber saw, technical 3D film, with sound"></button></div>
-      <figcaption><b>Timber saw</b> A 60-second technical film of a concept machine, with exploded view and data. <a href="timber-saw/">See how it was made</a></figcaption></figure>
-    <figure data-in class="wide"><div class="screen" data-film="assets/tlemcen.mp4"><video muted loop playsinline preload="none" poster="assets/tlemcen.jpg" data-loop="assets/tlemcen-loop.mp4" aria-label="Tlemcen, 3D title film"></video><button type="button" class="play" aria-label="Play Tlemcen, 3D title film"></button></div>
-      <figcaption><b>Tlemcen</b> A 40-second flight over a 3D city, in one continuous camera move. Personal film.</figcaption></figure>
-    <figure data-in class="tall"><div class="screen" data-sound data-film="assets/exquise-slow-music.mp4" data-phone="assets/exquise-slow-phone-music.mp4"><video muted loop playsinline preload="none" poster="assets/exquise-slow.jpg" data-loop="assets/exquise-slow-loop.mp4" aria-label="L'Exquise cassis soda, 3D product film"></video><button type="button" class="play" aria-label="Play L'Exquise cassis soda, 3D product film, with sound"></button></div>
-      <figcaption><b>L'Exquise cassis soda</b> A 22-second vertical film in warm window light. Unofficial concept, not made for or approved by the brand.</figcaption></figure>
+<section class="inside" id="inside" aria-labelledby="insideT">
+  <div class="pin">
+    <canvas id="machine" role="img" aria-label="Injection moulding machine. Its cover lifts away and shows the parts inside."></canvas>
+    <div class="tell">
+      <div><h2 id="insideT">Show what a camera can't reach</h2>
+      <p class="why">The cover lifts and each part explains itself. This concept machine is from one of my films.</p></div>
+      <div class="ask"><p class="note" id="partText"></p>
+      <div class="parts" id="parts" role="group" aria-label="Machine parts"></div>
+      <button type="button" class="btn line" data-open="injection-moulding"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="currentColor"/></svg>Watch this film</button></div>
+    </div>
   </div>
 </section>
 
@@ -69,9 +80,9 @@
   <h2 data-in id="packsT">Packages</h2>
   <p data-in class="lead">Prices in US dollars. Every package includes two rounds of changes.</p>
   <div class="grid swipe" id="packRow" tabindex="0" role="group" aria-label="Packages">
-    <article data-in><h3>Launch film</h3><p class="price">$2,500</p><ul><li>30-second 3D film</li><li>1 short loop for social media or a stand screen</li><li>2 still images</li></ul><p class="time">Usually 2 to 3 weeks</p><a class="btn line" href="#contact" data-pack="Launch film ($2,500)">Choose Launch film</a></article>
+    <article data-in><h3>Launch film</h3><p class="price">$2,500</p><ul><li>30-second 3D film</li><li>1 short loop for social media or a stand screen</li><li>2 still images</li></ul><p class="time">Usually 2 to 3 weeks</p><a class="btn dim" href="#contact" data-pack="Launch film ($2,500)">Choose Launch film</a></article>
     <article data-in class="pick"><h3>Launch pack</h3><p class="price">$4,000</p><ul><li>30 to 45-second 3D film</li><li>3 short cuts for social media and stand screens</li><li>6 still images</li><li>One-page launch website</li></ul><p class="time">Usually 3 to 4 weeks. Best for a product launch.</p><a class="btn" href="#contact" data-pack="Launch pack ($4,000)">Choose Launch pack</a></article>
-    <article data-in><h3>Technical pack</h3><p class="price">$6,500</p><ul><li>60 to 75-second film with exploded view and inner working</li><li>5 short cuts</li><li>10 still images</li><li>Launch website with a specifications section</li></ul><p class="time">Usually 5 to 6 weeks</p><a class="btn line" href="#contact" data-pack="Technical pack ($6,500)">Choose Technical pack</a></article>
+    <article data-in><h3>Technical pack</h3><p class="price">$6,500</p><ul><li>60 to 75-second film with exploded view and inner working</li><li>5 short cuts</li><li>10 still images</li><li>Launch website with a specifications section</li></ul><p class="time">Usually 5 to 6 weeks</p><a class="btn dim" href="#contact" data-pack="Technical pack ($6,500)">Choose Technical pack</a></article>
   </div>
   <div class="extra" data-in>
     <p><b>Not sure yet?</b> Start with one finished 3D frame of your product for $250. I deduct it from the project if you continue.</p>
@@ -101,12 +112,31 @@
       <label for="fCo">Company</label><input id="fCo" autocomplete="organization">
       <label for="fPack">Package</label><select id="fPack"><option>Not sure yet</option><option>Launch film ($2,500)</option><option>Launch pack ($4,000)</option><option>Technical pack ($6,500)</option><option>One test frame ($250)</option><option>Agency work</option></select>
       <label for="fMsg">Product and launch date</label><textarea id="fMsg" rows="4" required></textarea>
-      <button class="btn" type="submit">Write the email</button>
+      <button class="btn" type="submit">Write the email<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <p class="fine" id="formNote" role="status">This opens your email app with the message ready to send.</p>
     </form>
   </div>
 </section>
 </main>
+
+<dialog id="player" aria-labelledby="pTitle">
+  <div class="room">
+    <video id="pVideo" controls playsinline preload="none"></video>
+    <div class="about">
+      <h2 id="pTitle"></h2>
+      <p id="pText"></p>
+      <p class="rule" id="pNote"></p>
+      <h3>In this film</h3>
+      <div class="moments" id="pMoments"></div>
+      <h3>Project details</h3>
+      <dl id="pFacts"></dl>
+      <p id="pMore"></p>
+      <a class="btn" href="#contact" id="pAsk">Get a film like this<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="turn"><button type="button" class="btn dim" id="pPrev">Previous</button><button type="button" class="btn dim" id="pNext">Next film</button></div>
+    </div>
+    <button type="button" class="close" id="pClose" aria-label="Close the film"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  </div>
+</dialog>
 
 <div class="dock" id="dock"><a href="#films">Films</a><a href="#packages">Prices</a><a class="btn" href="#contact">Get a quote</a></div>
 
